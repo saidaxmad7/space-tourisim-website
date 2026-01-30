@@ -1,1 +1,303 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=Bellefair&display=swap");
 @import "tailwindcss";
+
+/* ROOT */
+:root {
+    --color-white: #fff;
+    --color-blue-300: #d0d6f9;
+    --color-blue-900: #0b0d17;
+
+    --font-family: "Barlow Condensed", sans-serif;
+    --second-family: "Bellefair", sans-serif;
+    --third-family: "Barlow", sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: var(--font-family);
+}
+
+.wrapper {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1130px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ================= HEADER ================= */
+.header-button {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    padding: 8px 0;
+    text-transform: uppercase;
+}
+
+.header-button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -32px;
+    width: 100%;
+    height: 2px;
+    background: white;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.header-button:hover::after,
+.header-button.active::after {
+    transform: scaleX(1);
+}
+
+.home-title-1 {
+    color: var(--color-blue-300);
+}
+
+.home-title {
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 144px;
+    color: var(--color-white);
+}
+
+.home-subtitle {
+    font-family: var(--third-family);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 180%;
+    color: var(--color-blue-300);
+}
+
+.ant-drawer-mask {
+    background: rgba(0, 0, 0, 0.55) !important;
+}
+
+.custom-drawer .ant-drawer-content-wrapper {
+    width: 75vw !important;
+    max-width: 320px;
+}
+
+.custom-drawer .ant-drawer-content {
+    background: transparent !important;
+}
+
+.custom-drawer .ant-drawer-body {
+    padding: 0 !important;
+}
+
+.drawer-content {
+    height: 100%;
+    padding: 2rem;
+    color: white;
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    background:
+        radial-gradient(
+            circle at bottom,
+            rgba(255, 255, 255, 0.12),
+            rgba(11, 13, 23, 0.85) 60%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(11, 13, 23, 0.85),
+            rgba(11, 13, 23, 0.95)
+        );
+}
+
+.drawer-link {
+    position: relative;
+}
+
+.drawer-link.active::after {
+    content: "";
+    position: absolute;
+    right: -2rem;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: white;
+}
+
+.destinition-title {
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 0.14em;
+    color: var(--color-white);
+}
+
+.destinition-title span {
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 0.17em;
+    opacity: 0.25;
+}
+
+.destinition-button {
+    position: relative;
+    background: none;
+    border: none;
+    color: #d0d6f9;
+    font-size: 16px;
+    letter-spacing: 0.13em;
+    padding-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.destinition-button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+.destinition-button:hover::after,
+.destinition-button.active::after {
+    width: 100%;
+}
+
+.destinition-button.active {
+    color: white;
+}
+
+.destinition-data-title {
+    font-family: var(--second-family);
+    font-weight: 400;
+}
+
+.destinition-data-subtitle {
+    font-family: var(--third-family);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 180%;
+    color: var(--color-blue-300);
+}
+
+.crew-role {
+    font-family: var(--second-family);
+    opacity: 0.5;
+    margin-bottom: 16px;
+}
+
+.crew-name {
+    font-family: var(--second-family);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.crew-bio {
+    font-family: var(--third-family);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 180%;
+    color: var(--color-blue-300);
+    margin-top: 16px;
+}
+
+.technology-title {
+    font-family: var(--second-family);
+    font-weight: 400;
+    font-size: 28px;
+    text-transform: uppercase;
+    color: var(--color-white);
+    opacity: 0.5;
+}
+
+.technology-name {
+    font-family: var(--second-family);
+    font-size: 40px;
+    text-transform: uppercase;
+    color: var(--color-white);
+}
+
+.technology-subtitle {
+    font-family: var(--third-family);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 180%;
+    color: var(--color-blue-300);
+}
+
+.technology-button {
+    transition: all 0.3s ease-in;
+}
+
+.technology-button:hover {
+    background-color: #fff;
+    color: black;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    body {
+        background-image: url("/tablet-home.png");
+    }
+
+    .planet-image {
+        width: 300px;
+        height: 300px;
+    }
+
+    .destinition-title {
+        font-size: 20px;
+        letter-spacing: 0.15em;
+        margin-bottom: 60px;
+    }
+}
+
+@media (max-width: 450px) {
+    .home-title-1 {
+        font-size: 16px;
+        letter-spacing: 0.15em;
+        margin-bottom: 12px;
+    }
+
+    .home-title {
+        font-size: 80px;
+        margin-bottom: 12px;
+    }
+
+    .home-subtitle {
+        font-size: 15px;
+    }
+
+    .planet-image {
+        width: 150px;
+        height: 150px;
+    }
+
+    .destinition-title {
+        text-align: center;
+    }
+
+    .destinition-data-title {
+        font-size: 56px;
+    }
+}
